@@ -1,0 +1,446 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/opsz.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The design language (a short note is in the README): one
+   warm-neutral canvas shared by the sidebar and the page; white surfaces float on it
+   with a soft shadow instead of borders; charcoal for primary actions; ONE accent for
+   "you are here" and the positive action of a surface; tinted tones carry status AND
+   colour the friendly bits (icon tiles, avatars, the hero, insight boxes). Every card
+   ends in a sentence that says what it means. The accent is warm gold instead of
+   Beacon's green, so the tools never get mixed up side by side. */
+:root {
+  --background: #f4f3f1;
+  --foreground: #262625;
+  --card: #ffffff;
+  --card-foreground: #262625;
+  --popover: #ffffff;
+  --popover-foreground: #262625;
+  --primary: #363635;
+  --primary-foreground: #ffffff;
+  --secondary: #ecebe8;
+  --secondary-foreground: #262625;
+  --muted: #efeeea;
+  --muted-foreground: #6f6e6a;
+  --accent: #f1f0ed;
+  --accent-foreground: #262625;
+  --destructive: #cf3d38;
+  --destructive-foreground: #ffffff;
+  --border: #ebe9e5;
+  --input: #dcdad5;
+  --ring: #e7b53c;
+  --radius: 0.625rem;
+  --brand: #e7b53c;
+  --brand-foreground: #3b2a05;
+  --brand-soft: #faf0d4;
+  /* Gold dark enough to be ink: big figures and icons on white (5.4:1). */
+  --brand-ink: #8a6410;
+  --ink: #3a3a39;
+  --ink-foreground: #ffffff;
+  --sidebar: #f4f3f1;
+  --sidebar-foreground: #4a4946;
+
+  --tone-green-bg: #e1f2dc;
+  --tone-green-fg: #25722f;
+  --tone-amber-bg: #fcefd9;
+  --tone-amber-fg: #965609;
+  --tone-red-bg: #fce4e1;
+  --tone-red-fg: #b8322e;
+  --tone-blue-bg: #e2eafc;
+  --tone-blue-fg: #2c5cd0;
+  --tone-violet-bg: #ece6fb;
+  --tone-violet-fg: #6a42c4;
+  --tone-gray-bg: #efeeea;
+  --tone-gray-fg: #5f5e5a;
+
+  --elev-card: 0 1px 1px rgb(28 25 20 / 0.035), 0 2px 6px -1px rgb(28 25 20 / 0.05), 0 14px 26px -16px rgb(28 25 20 / 0.2);
+  --elev-raised: 0 1px 2px rgb(28 25 20 / 0.1), 0 0 0 0.5px rgb(28 25 20 / 0.04);
+  --elev-pop: 0 0 0 1px rgb(28 25 20 / 0.05), 0 10px 24px -10px rgb(28 25 20 / 0.22), 0 32px 64px -24px rgb(28 25 20 / 0.32);
+}
+
+.dark {
+  --background: #161615;
+  --foreground: #edece9;
+  --card: #1f1f1e;
+  --card-foreground: #edece9;
+  --popover: #232322;
+  --popover-foreground: #edece9;
+  --primary: #edece9;
+  --primary-foreground: #1b1b1a;
+  --secondary: #2a2a28;
+  --secondary-foreground: #edece9;
+  --muted: #2a2a28;
+  --muted-foreground: #a09f9a;
+  --accent: #2b2b29;
+  --accent-foreground: #edece9;
+  --destructive: #ef6a63;
+  --destructive-foreground: #1b1b1a;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #edc25a;
+  --brand: #edc25a;
+  --brand-foreground: #2a1e03;
+  --brand-soft: rgb(237 194 90 / 0.14);
+  --brand-ink: #f3d27f;
+  --ink: #3b3b39;
+  --ink-foreground: #ffffff;
+  --sidebar: #161615;
+  --sidebar-foreground: #b3b2ad;
+
+  --tone-green-bg: rgb(125 213 111 / 0.15);
+  --tone-green-fg: #8adb7e;
+  --tone-amber-bg: rgb(240 170 70 / 0.15);
+  --tone-amber-fg: #f0b35c;
+  --tone-red-bg: rgb(240 100 92 / 0.16);
+  --tone-red-fg: #f4908a;
+  --tone-blue-bg: rgb(110 150 245 / 0.17);
+  --tone-blue-fg: #94b3f8;
+  --tone-violet-bg: rgb(160 130 240 / 0.17);
+  --tone-violet-fg: #bba6f4;
+  --tone-gray-bg: rgb(255 255 255 / 0.08);
+  --tone-gray-fg: #aeada8;
+
+  --elev-card: 0 0 0 1px rgb(255 255 255 / 0.05), 0 12px 24px -16px rgb(0 0 0 / 0.7);
+  --elev-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.06);
+  --elev-pop: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 64px -20px rgb(0 0 0 / 0.8);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-card: var(--elev-card);
+  --shadow-raised: var(--elev-raised);
+  --shadow-pop: var(--elev-pop);
+  --font-sans: "Inter Variable", "Inter", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 16%, transparent) transparent;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background-color: var(--brand-soft);
+  }
+  /* A table's scroll box contains its own sr-only header cells, so they never widen the page
+     (an unpositioned box let them escape to the page edge: 74px of sideways scroll). */
+  .overflow-x-auto {
+    position: relative;
+  }
+  /* No browser autofill tint: a filled field keeps the card's colours. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
+    -webkit-text-fill-color: var(--foreground);
+  }
+  /* No browser clear button or decoration on search fields. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    appearance: none;
+  }
+  /* No browser spinners: amounts and counts are typed (fields use inputMode instead). */
+  input[type="number"] {
+    appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.panel-enter {
+  animation: panel-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.overlay-enter {
+  animation: overlay-in 0.18s ease-out;
+}
+/* Keel: the quick-add sheet rises from the bottom edge on a phone. */
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sheet-enter {
+  animation: sheet-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Control scale (Beacon v2's: do not override sizes at call sites) ──
+   Controls 32px (h-8; seg items 26px inside a 3px pad). Type: page title 24 medium ·
+   card title 15 medium · rows 14 · controls 13 · meta 12.5 · micro labels 12 · pills 11 ·
+   figures 22 (stat) / 30 (side-card headline) / 19 (mini box). Weight tops out at medium.
+   Radii: cards 20 · hero/callouts/popovers 16 · inset rows 14 · controls 10 · tiles 9
+   (lg 11) · pills 6. */
+@layer components {
+  /* Surfaces: a card floats (shadow, no border); an inset row sits INSIDE a surface
+     (hairline border, no shadow). Never nest ui-card in ui-card. */
+  .ui-card {
+    @apply rounded-[20px] bg-card shadow-card;
+  }
+  .ui-card-ink {
+    @apply rounded-[20px] bg-ink text-ink-foreground shadow-card;
+  }
+  .ui-row-card {
+    @apply rounded-[14px] border bg-card;
+  }
+  /* Icon tiles. Charcoal = a card header's identity (one per header). Soft = a tinted
+     tile that says what KIND of thing a stat or row is: pair it with tone-*. */
+  .ui-tile {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-[9px] bg-ink text-ink-foreground;
+  }
+  .ui-tile > svg {
+    @apply size-4;
+  }
+  .ui-tile-soft {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-[9px];
+  }
+  .ui-tile-soft > svg {
+    @apply size-4;
+  }
+  .ui-tile-lg {
+    @apply size-9 rounded-[11px];
+  }
+  .ui-tile-lg > svg {
+    @apply size-[18px];
+  }
+  .ui-input {
+    @apply w-full rounded-[10px] border border-input bg-card px-2.5 py-1.5 text-[13px] outline-none transition-shadow placeholder:text-muted-foreground/60 focus:border-ring focus:ring-2 focus:ring-ring/25;
+  }
+  /* The Select trigger (components/fields.tsx; no native <select> anywhere). Add w-full in forms. */
+  .ui-select {
+    @apply inline-flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-[10px] border border-input bg-card px-2.5 text-left text-[13px] outline-none transition-shadow focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-default disabled:opacity-60 aria-expanded:border-ring aria-expanded:ring-2 aria-expanded:ring-ring/25 aria-invalid:border-destructive;
+  }
+  /* A Select's list or a calendar, floating over the page. */
+  .ui-pop {
+    @apply fixed z-[100] overflow-y-auto rounded-[12px] border bg-popover p-1 text-popover-foreground shadow-pop;
+  }
+  /* The drawn checkbox: an outlined square, charcoal with a tick when on. */
+  .ui-check {
+    @apply inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input bg-card text-transparent outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-default;
+  }
+  .ui-check-on {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+  /* Buttons: secondary (white, hairline) · primary (charcoal) · brand (gold, the one
+     positive action on a surface: at most one per view). */
+  .ui-btn {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] border border-input bg-card px-3 text-[13px] font-medium whitespace-nowrap transition-colors hover:bg-accent;
+  }
+  .ui-btn-primary {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-[13px] font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/88;
+  }
+  .ui-btn-brand {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-brand px-3.5 text-[13px] font-medium whitespace-nowrap text-brand-foreground transition-[filter] hover:brightness-95;
+  }
+  /* Quiet text link with an arrow icon: "All" in a card header or footer. */
+  .ui-link {
+    @apply inline-flex items-center gap-1 text-[12.5px] text-muted-foreground transition-colors hover:text-foreground;
+  }
+  /* Status badge: pair with a tone-* class. */
+  .ui-pill {
+    @apply inline-flex items-center gap-1 rounded-[6px] px-1.5 py-px text-[11px] font-medium leading-[17px] whitespace-nowrap;
+  }
+  /* Count badge next to a title, or inside a tab or chip. */
+  .ui-count {
+    @apply inline-flex h-[18px] min-w-[20px] items-center justify-center rounded-[6px] bg-muted px-1 text-[11px] font-medium tabular-nums text-muted-foreground;
+  }
+  /* Segmented control (views, modes, ranges): 32px total like ui-btn. */
+  .ui-seg {
+    @apply inline-flex h-8 items-center gap-0.5 rounded-[10px] bg-muted p-[3px];
+  }
+  .ui-seg-item {
+    @apply inline-flex h-[26px] cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground;
+  }
+  .ui-seg-active {
+    @apply bg-card text-foreground shadow-raised;
+  }
+  .ui-seg-active .ui-count {
+    @apply bg-ink text-ink-foreground;
+  }
+  /* Filter chip (a toggleable facet): outlined, charcoal when on. */
+  .ui-chip {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-input px-3 text-[13px] whitespace-nowrap text-foreground/80 transition-colors hover:bg-card hover:text-foreground;
+  }
+  .ui-chip-active {
+    @apply border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground;
+  }
+  .ui-chip-active .ui-count {
+    @apply bg-white/20 text-primary-foreground dark:bg-black/15;
+  }
+  /* Square hover icon button (chevrons, close, delete): matches h-8 controls. */
+  .ui-icon-btn {
+    @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground;
+  }
+  /* Quiet one-line empty state for tight spots (cards use <Empty>): a soft well, never dashed. */
+  .ui-empty {
+    @apply rounded-[14px] bg-muted/55 px-4 py-5 text-center text-[13px] text-muted-foreground;
+  }
+  /* Insight / warning banner: pair with a tone-* class. */
+  .ui-callout {
+    @apply flex items-start gap-3 rounded-[16px] px-4 py-3 text-[13px] leading-relaxed;
+  }
+  /* The sentence that closes a card: what the numbers above MEAN. */
+  .ui-note {
+    @apply text-[12.5px] leading-[18px] text-muted-foreground;
+  }
+  /* Label-left / value-right line (side cards, panels). */
+  .ui-kv {
+    @apply flex items-baseline justify-between gap-4 py-1.5 text-[13.5px];
+  }
+  .ui-kv > :first-child {
+    @apply min-w-0 truncate text-muted-foreground;
+  }
+  .ui-kv > :last-child {
+    @apply shrink-0 tabular-nums;
+  }
+  /* Outlined mini figure box (three in a row above a chart). */
+  .ui-minibox {
+    @apply flex min-w-0 flex-1 flex-col items-center justify-center rounded-[14px] border px-2 py-2.5 text-center;
+  }
+  /* Group divider inside a flush list: muted band, 12.5px label, count right. */
+  .ui-group-row {
+    @apply flex items-center gap-2 border-t bg-muted/45 px-5 py-1.5 text-[12.5px] text-muted-foreground;
+  }
+  .ui-meter {
+    @apply h-1.5 overflow-hidden rounded-full bg-muted;
+  }
+  .ui-meter > * {
+    @apply block h-full rounded-full bg-brand;
+  }
+  /* Section label above lists or groups: sentence case, never uppercase. */
+  .ui-section-label {
+    @apply text-[12.5px] font-medium text-muted-foreground;
+  }
+  /* Keyboard hint (triage). Not a control: no border, sits in meta text. */
+  .ui-kbd {
+    @apply inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] bg-muted px-1 text-[11px] font-medium text-foreground/75;
+  }
+  /* Hatched fill (weekends, closed days): texture, not a gradient ramp. */
+  .ui-hatch {
+    background-image: repeating-linear-gradient(135deg, color-mix(in srgb, currentColor 22%, transparent) 0 1.5px, transparent 1.5px 5px);
+  }
+
+  /* Tones: the only status colours. bg + text together; use on ui-pill / ui-callout /
+     ui-tile-soft / ui-count. */
+  .tone-green {
+    background-color: var(--tone-green-bg);
+    color: var(--tone-green-fg);
+  }
+  .tone-amber {
+    background-color: var(--tone-amber-bg);
+    color: var(--tone-amber-fg);
+  }
+  .tone-red {
+    background-color: var(--tone-red-bg);
+    color: var(--tone-red-fg);
+  }
+  .tone-blue {
+    background-color: var(--tone-blue-bg);
+    color: var(--tone-blue-fg);
+  }
+  .tone-violet {
+    background-color: var(--tone-violet-bg);
+    color: var(--tone-violet-fg);
+  }
+  .tone-gray {
+    background-color: var(--tone-gray-bg);
+    color: var(--tone-gray-fg);
+  }
+  .text-tone-green {
+    color: var(--tone-green-fg);
+  }
+  .text-tone-amber {
+    color: var(--tone-amber-fg);
+  }
+  .text-tone-red {
+    color: var(--tone-red-fg);
+  }
+  .text-tone-blue {
+    color: var(--tone-blue-fg);
+  }
+  .text-tone-violet {
+    color: var(--tone-violet-fg);
+  }
+  .text-tone-gray {
+    color: var(--tone-gray-fg);
+  }
+  /* Fill-only tone (meter fills, legend swatches, solid icon badges). */
+  .fill-tone-green {
+    background-color: var(--tone-green-fg);
+  }
+  .fill-tone-amber {
+    background-color: var(--tone-amber-fg);
+  }
+  .fill-tone-red {
+    background-color: var(--tone-red-fg);
+  }
+  .fill-tone-blue {
+    background-color: var(--tone-blue-fg);
+  }
+  .fill-tone-violet {
+    background-color: var(--tone-violet-fg);
+  }
+  .fill-tone-gray {
+    background-color: var(--tone-gray-fg);
+  }
+}

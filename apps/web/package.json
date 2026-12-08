@@ -1,0 +1,33 @@
+{
+  "name": "@bt/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keel, the app: Today, Month, Spending, Bills, Plans, Portfolio, Net worth, Imports, Tax year, Claude, Settings. Local only, no login.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:demo": "node scripts/dev.mjs --demo",
+    "dev:lan": "node scripts/dev.mjs --lan",
+    "build": "next build",
+    "start": "node scripts/dev.mjs --start",
+    "start:demo": "node scripts/dev.mjs --start --demo",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bt/db": "workspace:*",
+    "@bt/schema": "workspace:*",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@libsql/client": "^0.18.0",
+    "drizzle-orm": "^0.45.3",
+    "next": "^16.4.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "5.9.3"
+  }
+}

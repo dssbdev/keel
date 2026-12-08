@@ -1,0 +1,23 @@
+{
+  "name": "@bt/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The MCP server `keel` (stdio): Claude Desktop and Claude Code on this PC read and record money through it. Same database as the app, every write logged as Claude's.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "test": "tsx src/test-client.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@bt/db": "workspace:*",
+    "@bt/schema": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}

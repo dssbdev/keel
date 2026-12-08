@@ -1,0 +1,20 @@
+{
+  "name": "@bt/schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The money vocabulary (wallet kinds, buckets, categories, sectors, Actor, setting defaults, default docs) and the zod ops contract shared by the app, the MCP server and the inbox (SPEC §3, §5).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "5.9.3"
+  }
+}

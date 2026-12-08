@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10 skips dependency build scripts unless listed here.
+onlyBuiltDependencies:
+  - esbuild
+  - "@tailwindcss/oxide"
+  - unrs-resolver

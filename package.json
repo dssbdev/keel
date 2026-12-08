@@ -1,0 +1,34 @@
+{
+  "name": "keel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keel: a personal money app. Wallets, buckets, split rules, bills, goals, advances, a wishlist, a portfolio, net worth and a tax-year estimate; Claude reads and writes it through the MCP server keel. Local-first.",
+  "license": "MIT",
+  "author": "Daniel Borysenkov",
+  "packageManager": "pnpm@10.33.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @bt/web dev",
+    "dev:demo": "pnpm --filter @bt/web dev:demo",
+    "dev:lan": "pnpm --filter @bt/web dev:lan",
+    "build": "pnpm --filter @bt/web build",
+    "start": "pnpm --filter @bt/web start",
+    "start:demo": "pnpm --filter @bt/web start:demo",
+    "db:generate": "pnpm --filter @bt/db generate",
+    "db:migrate": "pnpm --filter @bt/db migrate",
+    "db:seed-demo": "pnpm --filter @bt/db seed-demo",
+    "db:check": "pnpm --filter @bt/db check",
+    "inbox:sync": "pnpm --filter @bt/db sync",
+    "prices:sync": "pnpm --filter @bt/db prices",
+    "typecheck": "pnpm -r typecheck",
+    "mcp": "pnpm --filter @bt/mcp start",
+    "mcp:test": "pnpm --filter @bt/mcp test",
+    "check": "pnpm typecheck && pnpm db:check && pnpm mcp:test",
+    "check:public": "node scripts/check-public.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

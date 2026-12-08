@@ -1,0 +1,43 @@
+{
+  "name": "@bt/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Drizzle schema + libsql client for the one money database, the ledger (the only write path), the read side, the pure money functions and the statement importers (SPEC §3-§6, §9).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./config": "./src/config.ts",
+    "./schema": "./src/schema.ts",
+    "./migrate": "./src/migrate.ts",
+    "./ledger": "./src/ledger.ts",
+    "./read": "./src/read.ts",
+    "./read-*": "./src/read-*.ts",
+    "./totals": "./src/totals.ts",
+    "./ops": "./src/ops.ts",
+    "./inbox": "./src/inbox.ts",
+    "./prices-sync": "./src/prices-sync.ts",
+    "./money/*": "./src/money/*.ts",
+    "./import/*": "./src/import/*.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/migrate.ts",
+    "seed-demo": "tsx src/seed-demo.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "sync": "tsx src/inbox.ts",
+    "prices": "tsx src/prices-sync.ts",
+    "check": "tsx src/check-core.ts"
+  },
+  "dependencies": {
+    "@bt/prices": "workspace:*",
+    "@bt/schema": "workspace:*",
+    "@libsql/client": "^0.18.0",
+    "drizzle-orm": "^0.45.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}

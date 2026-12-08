@@ -1,0 +1,11 @@
+{
+  "owner": "Alex",
+  "claudeAccounts": ["personal", "work"],
+  "wallets": [
+    { "name": "Bank", "kind": "bank" },
+    { "name": "Meal card", "kind": "meal_card", "scope": "food" },
+    { "name": "Cash", "kind": "cash" }
+  ],
+  "bonus": { "name": "Quarterly bonus", "amountCents": 25000, "months": [3, 6, 9, 12] },
+  "municipalHoliday": { "name": "Lisbon Municipal Day", "month": 6, "day": 13 }
+}

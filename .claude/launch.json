@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "keel",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "port": 3102
+    },
+    {
+      "name": "keel-demo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev:demo"],
+      "port": 3103
+    }
+  ]
+}

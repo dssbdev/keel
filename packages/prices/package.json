@@ -1,0 +1,19 @@
+{
+  "name": "@bt/prices",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quotes and FX for the portfolio: Yahoo (v7 quote with cookie + crumb, spark fallback, v8 chart) and Frankfurter (ECB) adapters.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./yahoo": "./src/yahoo.ts",
+    "./frankfurter": "./src/frankfurter.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "5.9.3"
+  }
+}

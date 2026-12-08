@@ -1,0 +1,31 @@
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+.next-demo/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# private: personal configuration and working docs never enter the repo
+# (config.example/ is the committed starting point for config/)
+/config/
+/docs/
+
+# local data: the databases, the Claude inbox and snapshot.json hold real finances
+data/
+
+# Claude scratch
+.claude-tmp/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
